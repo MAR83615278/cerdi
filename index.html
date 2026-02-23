@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de Días Juntos - Chanchi-oso &amp; Cerdita</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+    
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-80px); opacity: 0; }
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .floating-heart {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .heart-float {
+      animation: heartFloat 3s ease-out forwards;
+    }
+    
+    .spinning {
+      animation: spin 2s linear infinite;
+    }
+    
+    .pulse-item {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="min-h-full w-full" style="background: linear-gradient(135deg, #fff0f6 0%, #fce7f3 50%, #fbcfe8 100%);">
+   <div class="min-h-full w-full flex flex-col items-center justify-center p-4 sm:p-6"><!-- Hearts floating animation -->
+    <div id="hearts-container"></div><!-- Main Card -->
+    <div class="max-w-2xl w-full">
+     <div class="bg-white/90 backdrop-blur rounded-3xl shadow-2xl p-8 sm:p-12 text-center"><!-- Title -->
+      <h1 class="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 bg-clip-text text-transparent mb-2">Chanchi-oso &amp; Cerdita 🐵🐒</h1>
+      <p class="text-pink-600 text-sm sm:text-base font-semibold mb-8">Nuestros días juntos llenos de amor</p><!-- Emoji del día -->
+      <div class="mb-8 p-6 bg-gradient-to-r from-pink-100 to-rose-100 rounded-2xl">
+       <p class="text-sm text-gray-700 font-bold mb-3">¿Cómo te sientes hoy?</p>
+       <div class="flex flex-wrap justify-center gap-2 mb-4"><button onclick="setFeeling('🐷')" class="text-3xl hover:scale-125 transition transform">🐷</button> <button onclick="setFeeling('🐰')" class="text-3xl hover:scale-125 transition transform">🐰</button> <button onclick="setFeeling('🐻')" class="text-3xl hover:scale-125 transition transform">🐻</button> <button onclick="setFeeling('🐒')" class="text-3xl hover:scale-125 transition transform">🐒</button> <button onclick="setFeeling('💕')" class="text-3xl hover:scale-125 transition transform">💕</button> <button onclick="setFeeling('💗')" class="text-3xl hover:scale-125 transition transform">💗</button> <button onclick="setFeeling('💖')" class="text-3xl hover:scale-125 transition transform">💖</button> <button onclick="setFeeling('💝')" class="text-3xl hover:scale-125 transition transform">💝</button> <button onclick="setFeeling('✨')" class="text-3xl hover:scale-125 transition transform">✨</button> <button onclick="setFeeling('🌹')" class="text-3xl hover:scale-125 transition transform">🌹</button> <button onclick="setFeeling('💑')" class="text-3xl hover:scale-125 transition transform">💑</button> <button onclick="setFeeling('👫')" class="text-3xl hover:scale-125 transition transform">👫</button>
+       </div>
+       <p class="text-sm text-gray-700">Emoji del día: <span id="today-emoji" class="text-2xl">😍</span></p>
+      </div><!-- Counter -->
+      <div class="mb-8">
+       <div class="bg-gradient-to-br from-pink-500 via-rose-500 to-red-500 rounded-2xl p-8 shadow-2xl text-white">
+        <p class="text-sm sm:text-base font-semibold mb-2 opacity-90">Días juntos:</p>
+        <p id="days-counter" class="text-5xl sm:text-6xl font-extrabold mb-4">0</p>
+        <div class="grid grid-cols-4 gap-3 text-center text-xs sm:text-sm">
+         <div>
+          <p id="months" class="text-2xl sm:text-3xl font-bold">0</p>
+          <p class="opacity-75">Meses</p>
+         </div>
+         <div>
+          <p id="weeks" class="text-2xl sm:text-3xl font-bold">0</p>
+          <p class="opacity-75">Semanas</p>
+         </div>
+         <div>
+          <p id="hours" class="text-2xl sm:text-3xl font-bold">0</p>
+          <p class="opacity-75">Horas</p>
+         </div>
+         <div>
+          <p id="minutes" class="text-2xl sm:text-3xl font-bold">0</p>
+          <p class="opacity-75">Minutos</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Hitos especiales -->
+      <div class="mb-8 p-6 bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl">
+       <p class="text-lg sm:text-xl font-bold text-rose-700 mb-2">Muchos años juntos y serán muchos más ✨</p>
+       <p class="text-gray-700 text-sm">Cada día contigo es más hermoso que el anterior</p>
+      </div><!-- Mensaje especial -->
+      <div class="bg-gradient-to-r from-pink-50 to-rose-50 border-2 border-pink-300 rounded-2xl p-6 sm:p-8">
+       <p class="text-base sm:text-lg font-bold text-rose-700 leading-relaxed mb-4">"Cada día contigo es una aventura. Eres un bello monito, chanchito y a quien quiero en mi vida, siempre."</p>
+       <p class="text-rose-600 font-semibold">Con todo mi amor, tu cuchi cuchi 🐷</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Data SDK initialization
+    let currentData = {
+      couple_name: 'Chanchi-oso & Cerdita',
+      start_date: '2026-01-15',
+      pet_name_1: 'Chanchi-oso',
+      pet_name_2: 'Cerdita',
+      feeling_emoji: '😍',
+      last_update: new Date().toISOString()
+    };
+
+    const dataHandler = {
+      onDataChanged(data) {
+        if (data && data.length > 0) {
+          currentData = data[0];
+          updateCounter();
+          document.getElementById('today-emoji').textContent = currentData.feeling_emoji || '😍';
+        }
+      }
+    };
+
+    // Initialize Data SDK
+    (async () => {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error('Error initializing Data SDK');
+          initializeDefaults();
+        }
+      } else {
+        initializeDefaults();
+      }
+    })();
+
+    function initializeDefaults() {
+      updateCounter();
+      document.getElementById('today-emoji').textContent = currentData.feeling_emoji;
+    }
+
+    async function setFeeling(emoji) {
+      const updated = { ...currentData, feeling_emoji: emoji, last_update: new Date().toISOString() };
+      
+      if (currentData.__backendId && window.dataSdk) {
+        const result = await window.dataSdk.update(updated);
+        if (result.isOk) {
+          currentData = updated;
+          document.getElementById('today-emoji').textContent = emoji;
+          createHeartAnimation(event);
+        }
+      } else {
+        currentData = updated;
+        document.getElementById('today-emoji').textContent = emoji;
+        createHeartAnimation(event);
+      }
+    }
+
+    function createHeartAnimation(event) {
+      const heart = document.createElement('div');
+      heart.textContent = currentData.feeling_emoji;
+      heart.style.position = 'fixed';
+      heart.style.left = (event?.clientX || window.innerWidth / 2) + 'px';
+      heart.style.top = (event?.clientY || window.innerHeight / 2) + 'px';
+      heart.style.fontSize = '2rem';
+      heart.style.pointerEvents = 'none';
+      heart.className = 'heart-float';
+      document.getElementById('hearts-container').appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    function updateCounter() {
+      const startDate = new Date(currentData.start_date);
+      const now = new Date();
+      
+      const totalMs = now - startDate;
+      const totalSeconds = Math.floor(totalMs / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+      const totalWeeks = Math.floor(totalDays / 7);
+      const totalMonths = Math.floor(totalDays / 30.44);
+      
+      const days = totalDays;
+      const months = totalMonths;
+      const weeks = totalWeeks % 4;
+      const hours = totalHours % 24;
+      const minutes = totalMinutes % 60;
+      
+      document.getElementById('days-counter').textContent = days;
+      document.getElementById('months').textContent = months;
+      document.getElementById('weeks').textContent = weeks;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+    }
+
+    // Update every minute
+    setInterval(updateCounter, 60000);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d290b2d31fbcc6f',t:'MTc3MTg3NDA0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
